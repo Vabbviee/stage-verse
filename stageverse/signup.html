@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up — StageVerse</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+
+  <div class="auth-page">
+    <div class="auth-brand">
+      <div class="auth-brand-logo">Stage<span>Verse</span></div>
+      <div class="auth-brand-quote">
+        <h1 class="marquee-heading">Your Cue<br>To Begin</h1>
+        <p>Movies, theatre references, mime inspirations, and street play research — all in one place, picked for what you actually rehearse.</p>
+      </div>
+      <div class="auth-brand-footer">HOUSE LIGHTS DOWN · ACT I</div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-form-card">
+
+        <!-- Step 1: account details -->
+        <div class="auth-step active" id="step-1">
+          <h1>Create Account</h1>
+          <p class="auth-subtitle">Step 1 of 2 — your details.</p>
+
+          <div class="form-error-banner" id="form-error"></div>
+
+          <form id="signup-form-1" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" required autocomplete="name">
+              <span class="field-error" id="name-error">Enter your name.</span>
+            </div>
+            <div class="form-group">
+              <label for="email">Email</label>
+              <input type="email" id="email" required autocomplete="email">
+              <span class="field-error" id="email-error">Enter a valid email address.</span>
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input type="password" id="password" required autocomplete="new-password">
+              <span class="field-error" id="password-error">Use at least 6 characters.</span>
+            </div>
+            <button type="submit" class="btn btn-curtain auth-submit">Continue</button>
+          </form>
+
+          <p class="auth-switch">Already have an account? <a href="login.html">Log in</a></p>
+        </div>
+
+        <!-- Step 2: genre preferences -->
+        <div class="auth-step" id="step-2">
+          <button type="button" class="step-back" id="back-to-step-1">← Back</button>
+          <h1>Pick Your Interests</h1>
+          <p class="auth-subtitle">Step 2 of 2 — we'll tailor your homepage.</p>
+          <p class="genre-picker-hint">Choose as many as you like.</p>
+
+          <div class="genre-picker" id="genre-picker">
+            <button type="button" class="genre-pill" data-genre="Action">Action</button>
+            <button type="button" class="genre-pill" data-genre="Comedy">Comedy</button>
+            <button type="button" class="genre-pill" data-genre="Drama">Drama</button>
+            <button type="button" class="genre-pill" data-genre="Thriller">Thriller</button>
+            <button type="button" class="genre-pill" data-genre="Mime">Mime</button>
+            <button type="button" class="genre-pill" data-genre="Physical Theatre">Physical Theatre</button>
+            <button type="button" class="genre-pill" data-genre="Stage Plays">Stage Plays</button>
+            <button type="button" class="genre-pill" data-genre="Nukkad Natak">Nukkad Natak</button>
+          </div>
+
+          <button type="button" class="btn btn-curtain auth-submit" id="finish-signup">Enter StageVerse</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/watchlist.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    const step1 = document.getElementById("step-1");
+    const step2 = document.getElementById("step-2");
+    const form1 = document.getElementById("signup-form-1");
+    const formError = document.getElementById("form-error");
+    let pendingAccount = null;
+
+    function setFieldError(id, show) {
+      document.getElementById(id).classList.toggle("invalid", show);
+      document.getElementById(`${id}-error`).classList.toggle("show", show);
+    }
+
+    form1.addEventListener("submit", (e) => {
+      e.preventDefault();
+      formError.classList.remove("show");
+
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      const nameValid = name.length > 0;
+      const passwordValid = password.length >= 6;
+
+      setFieldError("name", !nameValid);
+      setFieldError("email", !emailValid);
+      setFieldError("password", !passwordValid);
+
+      if (!nameValid || !emailValid || !passwordValid) return;
+
+      pendingAccount = { name, email, password };
+      step1.classList.remove("active");
+      step2.classList.add("active");
+    });
+
+    document.getElementById("back-to-step-1").addEventListener("click", () => {
+      step2.classList.remove("active");
+      step1.classList.add("active");
+    });
+
+    const selectedGenres = new Set();
+    document.getElementById("genre-picker").addEventListener("click", (e) => {
+      const pill = e.target.closest(".genre-pill");
+      if (!pill) return;
+      const genre = pill.dataset.genre;
+      if (selectedGenres.has(genre)) {
+        selectedGenres.delete(genre);
+        pill.classList.remove("selected");
+      } else {
+        selectedGenres.add(genre);
+        pill.classList.add("selected");
+      }
+    });
+
+    document.getElementById("finish-signup").addEventListener("click", () => {
+      if (!pendingAccount) return;
+
+      const result = Auth.signup({
+        ...pendingAccount,
+        genres: Array.from(selectedGenres),
+      });
+
+      if (!result.ok) {
+        step2.classList.remove("active");
+        step1.classList.add("active");
+        formError.textContent = result.error;
+        formError.classList.add("show");
+        return;
+      }
+
+      Watchlist.mergeGuestListIntoUser();
+      Toast.show(`Welcome to StageVerse, ${result.user.name.split(" ")[0]}!`, "success");
+      setTimeout(() => (window.location.href = "index.html"), 500);
+    });
+  </script>
+</body>
+</html>

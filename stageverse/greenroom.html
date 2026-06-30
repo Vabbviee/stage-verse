@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Green Room — StageVerse</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.gr-hero{
+  background:linear-gradient(135deg,rgba(44,92,62,0.18),rgba(196,154,74,0.08)),var(--color-surface);
+  border-bottom:1px solid var(--color-border);
+  padding:56px var(--pad) 40px;
+}
+.gr-hero-inner{max-width:680px}
+.gr-eyebrow{font-family:var(--font-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-spotlight);margin-bottom:14px}
+.gr-title{font-family:var(--font-display);font-size:clamp(36px,5vw,64px);letter-spacing:.03em;line-height:.98;margin:0 0 16px}
+.gr-subtitle{font-size:15px;color:var(--color-text-dim);line-height:1.65;max-width:520px;margin-bottom:28px}
+.gr-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.gr-badge{
+  font-family:var(--font-mono);font-size:11px;
+  padding:4px 10px;border-radius:3px;
+  background:var(--color-surface-raised);
+  border:1px solid var(--color-border-mid);
+  color:var(--color-text-dim);
+}
+.gr-upload-card{
+  background:var(--color-surface);
+  border:1px solid var(--color-border-mid);
+  border-radius:var(--radius-lg);
+  padding:28px;max-width:520px;margin:0 var(--pad) 0;
+}
+.gr-upload-card h2{font-family:var(--font-display);font-size:22px;letter-spacing:.04em;text-transform:uppercase;margin:0 0 6px}
+.gr-upload-card p{font-size:13px;color:var(--color-text-dim);margin:0 0 22px;line-height:1.6}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group label{display:block;font-size:12.5px;font-weight:600;color:var(--color-text-dim);margin-bottom:6px}
+.form-group input,.form-group select,.form-group textarea{
+  width:100%;background:var(--color-surface-raised);
+  border:1px solid var(--color-border);color:var(--color-text);
+  padding:11px 13px;border-radius:var(--radius-sm);font-size:13.5px;
+  transition:border-color .18s ease;
+}
+.form-group textarea{min-height:90px;resize:vertical}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--color-spotlight)}
+.coming-soon-note{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(196,154,74,0.1);border:1px solid rgba(196,154,74,0.25);
+  padding:10px 16px;border-radius:var(--radius-sm);
+  font-size:13px;color:var(--color-spotlight);margin-top:16px;
+}
+.perf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:20px}
+.perf-card{
+  background:var(--color-surface);border:1px solid var(--color-border);
+  border-radius:var(--radius-md);overflow:hidden;
+  transition:transform .28s cubic-bezier(.22,1,.36,1),border-color .18s ease;
+}
+.perf-card:hover{transform:translateY(-3px);border-color:var(--color-spotlight)}
+.perf-thumb{
+  height:160px;display:flex;align-items:center;justify-content:center;
+  font-size:36px;position:relative;overflow:hidden;
+}
+.perf-thumb-bg{position:absolute;inset:0;opacity:.7}
+.perf-thumb-icon{position:relative;z-index:1}
+.perf-body{padding:16px}
+.perf-genre{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:.06em;
+  text-transform:uppercase;color:var(--color-spotlight);margin-bottom:6px;
+}
+.perf-title{font-weight:700;font-size:15px;margin-bottom:4px}
+.perf-college{font-size:12px;color:var(--color-text-dim);margin-bottom:10px}
+.perf-meta{display:flex;align-items:center;justify-content:space-between}
+.perf-rating{font-family:var(--font-mono);font-size:12px;color:var(--color-spotlight)}
+.perf-team{font-size:11px;color:var(--color-text-faint)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Stage<span>Verse</span></a>
+    <button class="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav class="main-nav">
+      <a href="index.html">Discover</a>
+      <div class="dramatics-nav">
+        <button class="dramatics-trigger">🎭 Dramatics <span class="arrow">▾</span></button>
+        <div class="dramatics-dropdown"></div>
+      </div>
+      <a href="watchlist.html">Watchlist</a>
+      <a href="greenroom.html" class="active">🟢 Green Room</a>
+    </nav>
+    <form class="search-form" role="search">
+      <span class="si">⌕</span>
+      <input type="search" placeholder="Search films, plays…" aria-label="Search">
+    </form>
+    <div class="header-actions"></div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="gr-hero">
+    <div class="gr-hero-inner">
+      <div class="gr-eyebrow">🟢 The Green Room</div>
+      <h1 class="gr-title">Your Stage.<br>Your Work.<br>Your Audience.</h1>
+      <p class="gr-subtitle">The Green Room is the backstage space where performers wait before taking the stage. Here, it's where college dramatics teams share their own productions with the world.</p>
+      <div class="gr-badges">
+        <span class="gr-badge">Stage Plays</span>
+        <span class="gr-badge">Mime Performances</span>
+        <span class="gr-badge">Nukkad Natak</span>
+        <span class="gr-badge">Original Scripts</span>
+        <span class="gr-badge">Solo Acts</span>
+        <span class="gr-badge">Folk Theatre</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Upload form (mockup) -->
+  <div style="padding:40px var(--pad) 0">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:1100px">
+      <div class="gr-upload-card">
+        <h2>Share Your Performance</h2>
+        <p>Submit a YouTube link, Drive video, or PDF script. Your performance will appear in The Green Room for other dramatics students to discover and reference.</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Performance Title</label>
+            <input type="text" placeholder="e.g. Andha Yug — Act II">
+          </div>
+          <div class="form-group">
+            <label>College / Institution</label>
+            <input type="text" placeholder="e.g. IIT Bombay">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Genre</label>
+            <select>
+              <option value="">Select genre</option>
+              <option>Stage Play</option>
+              <option>Mime</option>
+              <option>Nukkad Natak</option>
+              <option>Physical Comedy</option>
+              <option>Monologue</option>
+              <option>Folk Theatre</option>
+              <option>Experimental</option>
+              <option>Dance-Drama</option>
+              <option>Original Script</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Team / Cast Size</label>
+            <input type="text" placeholder="e.g. 6 members">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Video Link or Description</label>
+          <textarea placeholder="YouTube link, Google Drive link, or a short description of the performance…"></textarea>
+        </div>
+
+        <button class="btn btn-curtain" style="width:100%;justify-content:center;opacity:.6;cursor:not-allowed" disabled>Submit Performance</button>
+        <div class="coming-soon-note">
+          ⚡ Upload functionality coming soon — the form design is ready for a backend to be wired in.
+        </div>
+      </div>
+
+      <div>
+        <h2 class="marquee-heading" style="margin-bottom:20px">Why Share Here?</h2>
+        <div style="display:flex;flex-direction:column;gap:14px">
+          ${[
+            ["🎭", "Get discovered", "Other dramatics students, directors, and club leads across colleges can find your work."],
+            ["📚", "Build a reference library", "Student performances become references for future performers studying the same styles."],
+            ["🤝", "Connect with other clubs", "Find teams doing similar genres — collaborate, compete, or just learn from each other."],
+            ["🏆", "Portfolio piece", "Having your work on a curated platform looks better than a private Drive link on a resume."],
+          ].map(([icon, title, desc]) => `
+            <div style="display:flex;gap:14px;align-items:flex-start;background:var(--color-surface);border:1px solid var(--color-border);border-radius:var(--radius-md);padding:16px">
+              <span style="font-size:22px;flex-shrink:0">${icon}</span>
+              <div>
+                <div style="font-weight:700;margin-bottom:4px">${title}</div>
+                <div style="font-size:13px;color:var(--color-text-dim);line-height:1.5">${desc}</div>
+              </div>
+            </div>`).join("")}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sample performances -->
+  <div class="content-section" style="padding-bottom:40px">
+    <div class="section-head">
+      <h2 class="marquee-heading">Recent Performances<span class="heading-sub">Sample data — real submissions will appear here</span></h2>
+    </div>
+    <div class="perf-grid" id="perf-grid"></div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span>© 2026 StageVerse — built for Indian college dramatics.</span>
+    <span>Movie data via The Movie Database (TMDB)</span>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/watchlist.js"></script>
+<script src="js/app.js"></script>
+<script>
+const PERFORMANCES = [
+  { title:"Andha Yug", college:"St. Xavier's Dramatics Society, Mumbai", genre:"Stage Play", rating:4.6, team:"12 members", color:"#1a3a28", icon:"🎭" },
+  { title:"Silence of the Streets", college:"IIT Bombay Mime Club", genre:"Mime", rating:4.3, team:"4 members", color:"#1a2840", icon:"🤫" },
+  { title:"Awaaz Do", college:"Delhi University Nukkad Collective", genre:"Nukkad Natak", rating:4.8, team:"8 members", color:"#3a2a10", icon:"🪧" },
+  { title:"Masks We Wear", college:"BITS Pilani Theatre Circle", genre:"Physical Comedy", rating:4.1, team:"6 members", color:"#2a1a3a", icon:"🤸" },
+  { title:"The Last Rehearsal", college:"NSD Student Wing, Delhi", genre:"Experimental", rating:4.7, team:"3 members", color:"#3a1a20", icon:"🧪" },
+  { title:"Tamasha Reloaded", college:"Pune Arts Academy", genre:"Folk Theatre", rating:4.5, team:"15 members", color:"#1a3a36", icon:"🥁" },
+];
+
+document.getElementById("perf-grid").innerHTML = PERFORMANCES.map(p => `
+  <div class="perf-card">
+    <div class="perf-thumb">
+      <div class="perf-thumb-bg" style="background:${p.color}"></div>
+      <span class="perf-thumb-icon" style="font-size:40px">${p.icon}</span>
+    </div>
+    <div class="perf-body">
+      <div class="perf-genre">${p.genre}</div>
+      <div class="perf-title">${p.title}</div>
+      <div class="perf-college">${p.college}</div>
+      <div class="perf-meta">
+        <span class="perf-rating">★ ${p.rating} / 5</span>
+        <span class="perf-team">👥 ${p.team}</span>
+      </div>
+    </div>
+  </div>`).join("");
+
+document.addEventListener("DOMContentLoaded", async () => { await initHeader(); });
+</script>
+</body>
+</html>

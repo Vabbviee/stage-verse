@@ -1,0 +1,217 @@
+/* ==========================================================================
+   auth.css — Login / Signup pages.
+   Concept: a backstage call-sheet / stage door. Split layout, marquee
+   bulb texture on the brand side, clean form on the other.
+   ========================================================================== */
+
+.auth-page {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.auth-brand {
+  position: relative;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(44,92,62,0.3), transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(196,154,74,0.15), transparent 50%),
+    var(--color-bg-warm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px;
+  overflow: hidden;
+}
+
+.auth-brand::before {
+  /* marquee bulb row, top */
+  content: "";
+  position: absolute;
+  top: 24px; left: 0; right: 0;
+  height: 6px;
+  background-image: radial-gradient(circle, var(--color-spotlight) 2px, transparent 2.4px);
+  background-size: 22px 6px;
+  opacity: 0.5;
+}
+
+.auth-brand-logo {
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
+}
+
+.auth-brand-logo span { color: var(--color-curtain); }
+
+.auth-brand-quote {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+}
+
+.auth-brand-quote .marquee-heading {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.05;
+}
+
+.auth-brand-quote p {
+  color: var(--color-text-dim);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.auth-brand-footer {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-faint);
+}
+
+.auth-form-side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.auth-form-card {
+  width: 100%;
+  max-width: 380px;
+}
+
+.auth-form-card h1 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+
+.auth-form-card .auth-subtitle {
+  color: var(--color-text-dim);
+  font-size: 14px;
+  margin: 0 0 28px;
+}
+
+.form-group { margin-bottom: 18px; }
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-dim);
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.form-group input:focus {
+  border-color: var(--color-spotlight);
+  background: var(--color-surface-raised);
+}
+
+.form-group input.invalid { border-color: var(--color-error); }
+
+.field-error {
+  font-size: 12px;
+  color: var(--color-error-bright);
+  margin-top: 6px;
+  display: none;
+}
+
+.field-error.show { display: block; }
+
+.form-error-banner {
+  background: rgba(192,82,74,0.12);
+  border: 1px solid var(--color-error);
+  color: var(--color-text);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin-bottom: 18px;
+  display: none;
+}
+
+.form-error-banner.show { display: block; }
+
+.auth-submit {
+  width: 100%;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--color-text-dim);
+  margin-top: 22px;
+}
+
+.auth-switch a {
+  color: var(--color-spotlight);
+  font-weight: 600;
+}
+
+/* ---- Genre preference picker (shown during signup) ---- */
+
+.genre-picker {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.genre-pill {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+  transition: all var(--transition-fast);
+  user-select: none;
+}
+
+.genre-pill:hover { border-color: var(--color-text-dim); }
+
+.genre-pill.selected {
+  background: var(--color-curtain);
+  border-color: var(--color-curtain);
+  color: var(--color-text);
+}
+
+.genre-picker-hint {
+  font-size: 12px;
+  color: var(--color-text-faint);
+  margin: -12px 0 18px;
+}
+
+.auth-step { display: none; }
+.auth-step.active { display: block; }
+
+.step-back {
+  font-size: 13px;
+  color: var(--color-text-dim);
+  margin-bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+@media (max-width: 880px) {
+  .auth-page { grid-template-columns: 1fr; }
+  .auth-brand { display: none; }
+  .auth-form-side { padding: 24px; }
+}

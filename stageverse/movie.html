@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Details — StageVerse</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/movie.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Stage<span>Verse</span></a>
+    <button class="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav class="main-nav">
+      <a href="index.html">Discover</a>
+      <div class="dramatics-nav">
+        <button class="dramatics-trigger">🎭 Dramatics <span class="arrow">▾</span></button>
+        <div class="dramatics-dropdown"></div>
+      </div>
+      <a href="watchlist.html">Watchlist</a>
+      <a href="greenroom.html">🟢 Green Room</a>
+    </nav>
+    <form class="search-form" role="search">
+      <span class="si">⌕</span>
+      <input type="search" placeholder="Search films, plays…" aria-label="Search">
+    </form>
+    <div class="header-actions"></div>
+  </div>
+</header>
+<main id="movie-root">
+  <div style="padding-top:160px;text-align:center;color:var(--color-text-faint)">Loading…</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-bottom">
+    <span>© 2026 StageVerse — built for Indian college dramatics.</span>
+    <span>Movie data via The Movie Database (TMDB)</span>
+  </div>
+</footer>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/watchlist.js"></script>
+<script src="js/app.js"></script>
+<script src="js/movie.js"></script>
+</body>
+</html>

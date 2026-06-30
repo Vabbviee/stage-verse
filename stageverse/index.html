@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StageVerse — Discover Theatre, Film & Dramatics</title>
+<meta name="description" content="A discovery platform for theatre students, mime artists, nukkad natak teams and dramatics clubs — not a streaming service.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">Stage<span>Verse</span></a>
+    <button class="mobile-menu-toggle" aria-label="Toggle menu">☰</button>
+    <nav class="main-nav">
+      <a href="index.html" class="active">Discover</a>
+
+      <div class="dramatics-nav">
+        <button class="dramatics-trigger">
+          🎭 Dramatics <span class="arrow">▾</span>
+        </button>
+        <div class="dramatics-dropdown"></div>
+      </div>
+
+      <a href="index.html?genre=18">Drama</a>
+      <a href="index.html?genre=28">Action</a>
+      <a href="watchlist.html">Watchlist</a>
+      <a href="greenroom.html">🟢 Green Room</a>
+    </nav>
+    <form class="search-form" role="search">
+      <span class="si">⌕</span>
+      <input type="search" placeholder="Search films, plays…" aria-label="Search">
+    </form>
+    <div class="header-actions"></div>
+  </div>
+</header>
+
+<main>
+  <!-- Discovery Dashboard Hero -->
+  <section style="padding:32px var(--pad) 0;">
+    <div class="dashboard-hero" style="padding:0">
+      <div class="featured-ref" id="featured-ref">
+        <div style="color:var(--color-text-faint);font-size:13px;padding:20px 0">Loading featured reference…</div>
+      </div>
+      <div class="stats-panel" id="user-stats">
+        <div style="color:var(--color-text-faint);font-size:13px">Loading…</div>
+      </div>
+    </div>
+  </section>
+
+  <div id="content-rows"></div>
+  <div id="theatre-rows"></div>
+  <div id="performances-row"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo" style="font-size:20px;margin-bottom:12px;display:inline-block">Stage<span>Verse</span></a>
+        <p style="margin-top:10px;max-width:260px;color:var(--color-text-faint);font-size:13px;line-height:1.6">A reference discovery platform for college dramatics clubs — mime, nukkad natak, stage plays and beyond.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Discover</h4>
+        <a href="index.html">Home</a>
+        <a href="index.html?dramatics=stage-plays">Stage Plays</a>
+        <a href="index.html?dramatics=mime">Mime</a>
+        <a href="index.html?dramatics=nukkad-natak">Nukkad Natak</a>
+        <a href="index.html?dramatics=classics">Classics Row</a>
+      </div>
+      <div class="footer-col">
+        <h4>Dramatics</h4>
+        <a href="index.html?dramatics=folk-theatre">Folk Theatre</a>
+        <a href="index.html?dramatics=monologue">Monologue</a>
+        <a href="index.html?dramatics=absurdist">Absurdist</a>
+        <a href="index.html?dramatics=dance-drama">Dance-Drama</a>
+        <a href="greenroom.html">The Green Room</a>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <a href="login.html">Log In</a>
+        <a href="signup.html">Sign Up</a>
+        <a href="watchlist.html">My Watchlist</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 StageVerse — built for Indian college dramatics.</span>
+      <span>Movie data via The Movie Database (TMDB)</span>
+    </div>
+  </div>
+</footer>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/watchlist.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

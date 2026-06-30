@@ -1,0 +1,90 @@
+{
+  "_comment": "StageVerse dramatics taxonomy — TMDB IDs mapped to every dramatics category. Add IDs freely, no backend needed.",
+
+  "categories": [
+    {
+      "slug": "stage-plays",
+      "label": "Stage Plays",
+      "icon": "🎭",
+      "description": "Proscenium, black box, arena — films rooted in or adapted from stage productions.",
+      "movieIds": [313369, 152601, 76170, 354912, 11036, 4984, 76203, 423]
+    },
+    {
+      "slug": "mime",
+      "label": "Mime",
+      "icon": "🤫",
+      "description": "Physical silence and visual storytelling — essential reference for mime artists.",
+      "movieIds": [77, 11216, 101, 4584, 9799, 152532, 597, 281957]
+    },
+    {
+      "slug": "nukkad-natak",
+      "label": "Nukkad Natak",
+      "icon": "🪧",
+      "description": "Street theatre, protest plays, social commentary — the spirit of the street.",
+      "movieIds": [389, 244786, 391713, 466272, 419704, 76341, 423]
+    },
+    {
+      "slug": "physical-comedy",
+      "label": "Physical Comedy",
+      "icon": "🤸",
+      "description": "Slapstick, Chaplin lineage, body-led timing — comedy you feel in your body.",
+      "movieIds": [13, 8587, 11036, 38, 9587, 10719, 77]
+    },
+    {
+      "slug": "monologue",
+      "label": "Monologue",
+      "icon": "🎙️",
+      "description": "Solo performance masterclasses — study these for audition pieces and one-person shows.",
+      "movieIds": [550, 244786, 13, 423, 76203, 389]
+    },
+    {
+      "slug": "absurdist",
+      "label": "Absurdist Theatre",
+      "icon": "🌀",
+      "description": "Beckett, Ionesco, Kafka adaptations — where logic meets deliberate chaos.",
+      "movieIds": [240, 311, 637, 539, 680, 278]
+    },
+    {
+      "slug": "tragedy",
+      "label": "Tragedy",
+      "icon": "🎻",
+      "description": "Greek, Shakespearean, and modern tragic forms — catharsis on screen.",
+      "movieIds": [597, 11216, 76203, 423, 244786, 389]
+    },
+    {
+      "slug": "folk-theatre",
+      "label": "Folk Theatre",
+      "icon": "🥁",
+      "description": "Tamasha, Jatra, Yakshagana, Nautanki — India's rich regional performance traditions.",
+      "movieIds": [114150, 20600, 16869, 44214, 46738]
+    },
+    {
+      "slug": "experimental",
+      "label": "Experimental",
+      "icon": "🧪",
+      "description": "Avant-garde, devised, and non-linear work — theatre that breaks its own rules.",
+      "movieIds": [152532, 419430, 324786, 281957, 637, 240]
+    },
+    {
+      "slug": "dance-drama",
+      "label": "Dance-Drama",
+      "icon": "💃",
+      "description": "Kathakali, Chhau, Bharatanatyam, and classical Indian dance-theatre forms.",
+      "movieIds": [114150, 16869, 20600, 354912, 76170]
+    },
+    {
+      "slug": "classics",
+      "label": "Classics Row",
+      "icon": "📜",
+      "description": "Pre-1970 films and timeless stage-influenced cinema — the foundations of the craft.",
+      "movieIds": [77, 13, 38, 240, 278, 311, 637, 539, 423, 389]
+    },
+    {
+      "slug": "screen-adaptations",
+      "label": "Stage → Screen",
+      "icon": "🎬",
+      "description": "Great plays that made the leap to cinema — see how the stage translates.",
+      "movieIds": [313369, 152601, 76170, 354912, 11036, 76203, 4984]
+    }
+  ]
+}

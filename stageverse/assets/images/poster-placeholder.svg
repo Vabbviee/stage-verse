@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 513" width="342" height="513">
+  <rect width="342" height="513" fill="#131C16"/>
+  <rect x="0" y="0" width="342" height="513" fill="none" stroke="#22302a" stroke-width="2"/>
+  <text x="171" y="240" font-family="Georgia, serif" font-size="48" fill="#5E6F65" text-anchor="middle">🎭</text>
+  <text x="171" y="290" font-family="Arial, sans-serif" font-size="16" fill="#5E6F65" text-anchor="middle">No Poster</text>
+  <text x="171" y="312" font-family="Arial, sans-serif" font-size="16" fill="#5E6F65" text-anchor="middle">Available</text>
+</svg>
